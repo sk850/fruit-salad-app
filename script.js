@@ -14,11 +14,16 @@ function extractFruit(e){
     e.target[0].value = ""; //reset value 
 }
 
-function fetchFruitData(fruit){
-    fetch(`https://fruit-api-5v0j.onrender.com/fruits/${fruit}`) //access api; wait for response (asynchronous)
-        .then(processReponse)// if success try to convert to javascript(object); also asynchronous
-        .then((data)=> addFruit(data))  //asynchronous process? (rest of the code has to wait)
-        .catch((error) => console.log(error)) //catch error at the soonest possible point in the asynchronous chain
+async function fetchFruitData(fruit){
+    try{
+    const response = await fetch(`https://fruit-api-5v0j.onrender.com/fruits/${fruit}`) //access api; wait for response (asynchronous)
+    const data = processReponse(response)
+    addFruit(data)
+    }
+    catch(error){
+        console.log(error)
+    }
+
 }
 
 function processReponse(response){

@@ -16,9 +16,9 @@ function extractFruit(e){
 
 async function fetchFruitData(fruit){
     try{
-    const response = await fetch(`https://fruit-api-5v0j.onrender.com/fruits/${fruit}`) //access api; wait for response (asynchronous)
-    const data = processReponse(response)
-    addFruit(data)
+        const response = await fetch(`https://fruit-api-5v0j.onrender.com/fruits/${fruit}`) //access api; wait for response (asynchronous)
+        const data = processReponse(response)
+        addFruit(data)
     }
     catch(error){
         console.log(error)
